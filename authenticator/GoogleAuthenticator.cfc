@@ -134,10 +134,11 @@ component output="false" {
             throw(message="Salt must be byte[16]", errorcode="GoogleAuthenticator.BadSalt");
         }
 
-        var keyFactory = createObject("java", "javax.crypto.SecretKeyFactory").getInstance("PBKDF2WithHmacSHA1");
+        /*var keyFactory = createObject("java", "javax.crypto.SecretKeyFactory").getInstance("PBKDF2WithHmacSHA1");
         var keySpec = createObject("java", "javax.crypto.spec.PBEKeySpec").init(arguments.password.toCharArray(), salt, 128, 80);
-        var secretKey = keyFactory.generateSecret(keySpec);
-        return Base32encode(secretKey.getEncoded());
+        var secretKey = keyFactory.generateSecret(keySpec);*/
+        var secretKey = generatePBKDFKey("PBKDF2WithHmacSHA1", arguments.password, arguments.salt.toString(), 128, 80);
+        return Base32encodeString(secretKey);
     }
 
     /**
